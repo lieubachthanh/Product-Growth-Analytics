@@ -1,0 +1,114 @@
+2026-05-19 19:42:03 | INFO     | Pipeline log: D:\porfolio\Product Growth Analytics\logs\pipeline_run_20260519_194203.log
+2026-05-19 19:42:03 | INFO     | ============================================================
+2026-05-19 19:42:03 | INFO     |   RETAIL TRADING PLATFORM — GROWTH ANALYTICS PIPELINE
+2026-05-19 19:42:03 | INFO     |   Run started: 2026-05-19 19:42:03
+2026-05-19 19:42:03 | INFO     | ============================================================
+2026-05-19 19:42:03 | INFO     | ── STEP 1: Initialising folder structure ──
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\data\raw
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\data\silver
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\data\gold
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\sql
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\logs
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\src
+2026-05-19 19:42:03 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\docs
+2026-05-19 19:42:03 | INFO     |   Folder structure verified.
+2026-05-19 19:42:03 | INFO     | ── STEP 2: Validating raw input files ──
+2026-05-19 19:42:03 | INFO     |   [OK] users_raw.csv — 4,266,522 bytes, 50,001 lines
+2026-05-19 19:42:03 | INFO     |   [OK] kyc_raw.csv — 14,075,046 bytes, 228,209 lines
+2026-05-19 19:42:03 | INFO     |   [OK] deposits_raw.csv — 496,791 bytes, 6,098 lines
+2026-05-19 19:42:03 | INFO     |   [OK] orders_raw.csv — 1,792,809 bytes, 16,554 lines
+2026-05-19 19:42:04 | INFO     |   [OK] events_raw.csv — 36,738,941 bytes, 322,154 lines
+2026-05-19 19:42:04 | INFO     |   [OK] acquisition_spend_raw.csv — 91,402 bytes, 1,831 lines
+2026-05-19 19:42:04 | INFO     |   All raw files validated successfully.
+2026-05-19 19:42:04 | INFO     | ── STEP 3: Initialising DuckDB ──
+2026-05-19 19:42:04 | INFO     |   Working directory set to: D:\porfolio\Product Growth Analytics
+2026-05-19 19:42:04 | INFO     |   DuckDB version: 1.5.2
+2026-05-19 19:42:04 | INFO     |   Threads: 4
+2026-05-19 19:42:04 | INFO     | ── STEP 4: Executing build_warehouse.sql ──
+2026-05-19 19:42:04 | INFO     |   SQL file loaded: D:\porfolio\Product Growth Analytics\sql\build_warehouse.sql (39,425 chars)
+2026-05-19 19:42:15 | INFO     |   SQL execution complete. Elapsed: 10.5s
+2026-05-19 19:42:15 | INFO     | ── STEP 5: Post-build validation ──
+2026-05-19 19:42:15 | INFO     |   [CHECK 1] Gold output file existence
+2026-05-19 19:42:15 | INFO     |     [OK]   mart_funnel.csv — 12,542,388 bytes
+2026-05-19 19:42:15 | INFO     |     [OK]   mart_channel_economics.csv — 4,393,494 bytes
+2026-05-19 19:42:15 | INFO     |     [OK]   mart_retention.csv — 6,121,025 bytes
+2026-05-19 19:42:15 | INFO     |     [OK]   mart_behavior_segments.csv — 6,526,189 bytes
+2026-05-19 19:42:15 | INFO     |     [OK]   mart_revenue.csv — 4,549,685 bytes
+2026-05-19 19:42:15 | INFO     |   [CHECK 2] Table row counts
+2026-05-19 19:42:15 | INFO     |     bronze_users_raw                        50,000 rows
+2026-05-19 19:42:15 | INFO     |     bronze_kyc_raw                         228,208 rows
+2026-05-19 19:42:15 | INFO     |     bronze_deposits_raw                      6,097 rows
+2026-05-19 19:42:15 | INFO     |     bronze_orders_raw                       16,553 rows
+2026-05-19 19:42:15 | INFO     |     bronze_events_raw                      322,153 rows
+2026-05-19 19:42:15 | INFO     |     bronze_acquisition_raw                   1,830 rows
+2026-05-19 19:42:15 | INFO     |     silver_users_clean                      50,000 rows
+2026-05-19 19:42:15 | INFO     |     silver_kyc_clean                       222,723 rows
+2026-05-19 19:42:15 | INFO     |     silver_deposits_clean                    6,097 rows
+2026-05-19 19:42:15 | INFO     |     silver_orders_clean                     16,514 rows
+2026-05-19 19:42:15 | INFO     |     silver_events_clean                    322,089 rows
+2026-05-19 19:42:15 | INFO     |     silver_sessions_clean                   50,000 rows
+2026-05-19 19:42:15 | INFO     |     silver_acquisition_clean                 1,830 rows
+2026-05-19 19:42:15 | INFO     |     mart_funnel                             50,000 rows
+2026-05-19 19:42:15 | INFO     |     mart_channel_economics                  49,736 rows
+2026-05-19 19:42:15 | INFO     |     mart_retention                          50,000 rows
+2026-05-19 19:42:15 | INFO     |     mart_behavior_segments                  50,000 rows
+2026-05-19 19:42:15 | INFO     |     mart_revenue                            50,000 rows
+2026-05-19 19:42:15 | INFO     |   [CHECK 3] mart_funnel PK uniqueness (user_id)
+2026-05-19 19:42:15 | INFO     |     [OK]   mart_funnel user_id is unique
+2026-05-19 19:42:15 | INFO     |   [CHECK 4] silver_users_clean PK uniqueness (user_id)
+2026-05-19 19:42:15 | INFO     |     [OK]   silver_users_clean user_id is unique
+2026-05-19 19:42:15 | INFO     |   [CHECK 5] mart_funnel null critical columns
+2026-05-19 19:42:15 | INFO     |     [OK]   No NULL registration_timestamp in mart_funnel
+2026-05-19 19:42:15 | INFO     |   [CHECK 6] Impossible funnel sequences
+2026-05-19 19:42:15 | INFO     |     [OK]   No trade-before-deposit sequences
+2026-05-19 19:42:15 | INFO     |     [OK]   No KYC approval-before-start sequences
+2026-05-19 19:42:15 | INFO     |   [CHECK 7] Negative deposit amounts in silver
+2026-05-19 19:42:15 | INFO     |     [OK]   No negative deposit amounts
+2026-05-19 19:42:15 | INFO     |   [CHECK 8] Negative fees in silver_orders_clean
+2026-05-19 19:42:15 | INFO     |     [OK]   No negative fee amounts
+2026-05-19 19:42:15 | INFO     |   [CHECK 9] mart_channel_economics negative CAC/CPFT
+2026-05-19 19:42:15 | INFO     |     [OK]   No negative CAC/CPFT values
+2026-05-19 19:42:15 | INFO     |   [CHECK 10] Null timestamps in silver_kyc_clean
+2026-05-19 19:42:15 | INFO     |     [OK]   No NULL step_timestamps in silver_kyc_clean
+2026-05-19 19:42:15 | INFO     |   Validation complete. 0 warning(s), 0 errors.
+2026-05-19 19:42:15 | INFO     | ── STEP 6: KPI Summary ──
+2026-05-19 19:42:15 | INFO     | 
+2026-05-19 19:42:15 | INFO     |   ┌─────────────────────────────────────────────┐
+2026-05-19 19:42:15 | INFO     |   │        PLATFORM KPI SUMMARY                 │
+2026-05-19 19:42:15 | INFO     |   └─────────────────────────────────────────────┘
+2026-05-19 19:42:15 | INFO     |   Registered Users   :     50,000
+2026-05-19 19:42:15 | INFO     |   KYC Started        :     37,731
+2026-05-19 19:42:15 | INFO     |   KYC Approved       :     35,782
+2026-05-19 19:42:15 | INFO     |   Funded Users       :      5,287
+2026-05-19 19:42:15 | INFO     |   First Trade Users  :      3,837
+2026-05-19 19:42:15 | INFO     |   D7 Retained        :      1,716
+2026-05-19 19:42:15 | INFO     |   D30 Retained       :      2,630
+2026-05-19 19:42:15 | INFO     |   KYC Approval Rate  :      71.6%
+2026-05-19 19:42:15 | INFO     |   Funding Rate       :      14.8%
+2026-05-19 19:42:15 | INFO     |   Activation Rate    :      72.6%
+2026-05-19 19:42:15 | INFO     |   D7 Retention Rate  :      44.7%
+2026-05-19 19:42:15 | INFO     |   Total Revenue      : $153,463.99
+2026-05-19 19:42:15 | INFO     |   ARPU               : $      3.07
+2026-05-19 19:42:15 | INFO     |   ARPPU              : $     44.01
+2026-05-19 19:42:15 | INFO     |   Avg Fee / Trade    : $      9.35
+2026-05-19 19:42:15 | INFO     | 
+2026-05-19 19:42:15 | INFO     |   Channel Economics:
+2026-05-19 19:42:15 | INFO     |   Channel                  Regs      Spend      CAC     CPFT     ROAS
+2026-05-19 19:42:15 | INFO     |   ──────────────────── ──────── ────────── ──────── ──────── ────────
+2026-05-19 19:42:15 | INFO     |   paid_social            17,558 $   50,940 $   2.90 $  73.61   0.5458
+2026-05-19 19:42:15 | INFO     |   paid_search            12,388 $    5,001 $   0.40 $   5.09   8.0353
+2026-05-19 19:42:15 | INFO     |   organic                10,075 $    2,733 $   0.27 $   2.39  16.3532
+2026-05-19 19:42:15 | INFO     |   referral                6,097 $    3,072 $   0.50 $   3.35  11.8471
+2026-05-19 19:42:15 | INFO     |   email_crm               3,882 $      389 $   0.10 $   3.81  11.3016
+2026-05-19 19:42:15 | INFO     | 
+2026-05-19 19:42:15 | INFO     | ============================================================
+2026-05-19 19:42:15 | INFO     |   PIPELINE COMPLETE ✓  |  Total time: 12.1s
+2026-05-19 19:42:15 | INFO     | ============================================================
+2026-05-19 19:42:15 | INFO     | 
+2026-05-19 19:42:15 | INFO     |   Gold outputs written to:
+2026-05-19 19:42:15 | INFO     |     D:\porfolio\Product Growth Analytics\data\gold\mart_funnel.csv
+2026-05-19 19:42:15 | INFO     |     D:\porfolio\Product Growth Analytics\data\gold\mart_channel_economics.csv
+2026-05-19 19:42:15 | INFO     |     D:\porfolio\Product Growth Analytics\data\gold\mart_retention.csv
+2026-05-19 19:42:15 | INFO     |     D:\porfolio\Product Growth Analytics\data\gold\mart_behavior_segments.csv
+2026-05-19 19:42:15 | INFO     |     D:\porfolio\Product Growth Analytics\data\gold\mart_revenue.csv
+2026-05-19 19:42:15 | DEBUG    | DuckDB connection closed.

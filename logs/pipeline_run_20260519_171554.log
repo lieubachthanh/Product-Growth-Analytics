@@ -1,0 +1,46 @@
+2026-05-19 17:15:54 | INFO     | Pipeline log: D:\porfolio\Product Growth Analytics\logs\pipeline_run_20260519_171554.log
+2026-05-19 17:15:54 | INFO     | ============================================================
+2026-05-19 17:15:54 | INFO     |   RETAIL TRADING PLATFORM — GROWTH ANALYTICS PIPELINE
+2026-05-19 17:15:54 | INFO     |   Run started: 2026-05-19 17:15:54
+2026-05-19 17:15:54 | INFO     | ============================================================
+2026-05-19 17:15:54 | INFO     | ── STEP 1: Initialising folder structure ──
+2026-05-19 17:15:54 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\data\raw
+2026-05-19 17:15:54 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\data\silver
+2026-05-19 17:15:54 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\data\gold
+2026-05-19 17:15:54 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\sql
+2026-05-19 17:15:54 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\logs
+2026-05-19 17:15:54 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\src
+2026-05-19 17:15:55 | DEBUG    |   [OK] D:\porfolio\Product Growth Analytics\docs
+2026-05-19 17:15:55 | INFO     |   Folder structure verified.
+2026-05-19 17:15:55 | INFO     | ── STEP 2: Validating raw input files ──
+2026-05-19 17:15:55 | INFO     |   [OK] users_raw.csv — 4,266,522 bytes, 50,001 lines
+2026-05-19 17:15:55 | INFO     |   [OK] kyc_raw.csv — 14,075,046 bytes, 228,209 lines
+2026-05-19 17:15:55 | INFO     |   [OK] deposits_raw.csv — 496,791 bytes, 6,098 lines
+2026-05-19 17:15:55 | INFO     |   [OK] orders_raw.csv — 1,792,809 bytes, 16,554 lines
+2026-05-19 17:15:55 | INFO     |   [OK] events_raw.csv — 36,738,941 bytes, 322,154 lines
+2026-05-19 17:15:55 | INFO     |   [OK] acquisition_spend_raw.csv — 91,402 bytes, 1,831 lines
+2026-05-19 17:15:55 | INFO     |   All raw files validated successfully.
+2026-05-19 17:15:55 | INFO     | ── STEP 3: Initialising DuckDB ──
+2026-05-19 17:15:56 | INFO     |   Working directory set to: D:\porfolio\Product Growth Analytics
+2026-05-19 17:15:56 | INFO     |   DuckDB version: 1.5.2
+2026-05-19 17:15:56 | INFO     |   Threads: 4
+2026-05-19 17:15:56 | INFO     | ── STEP 4: Executing build_warehouse.sql ──
+2026-05-19 17:15:56 | INFO     |   SQL file loaded: D:\porfolio\Product Growth Analytics\sql\build_warehouse.sql (52,789 chars)
+2026-05-19 17:15:58 | ERROR    |   SQL execution failed: INTERNAL Error: Failed to bind column reference "" [25.4]: inequal types (DECIMAL(18,2) != DOUBLE)
+This error signals an assertion failure within DuckDB. This usually occurs due to unexpected conditions or errors in the program's logic.
+For more information, see https://duckdb.org/docs/stable/dev/internal_errors
+2026-05-19 17:15:58 | ERROR    | DUCKDB ERROR: INTERNAL Error: Failed to bind column reference "" [25.4]: inequal types (DECIMAL(18,2) != DOUBLE)
+This error signals an assertion failure within DuckDB. This usually occurs due to unexpected conditions or errors in the program's logic.
+For more information, see https://duckdb.org/docs/stable/dev/internal_errors
+2026-05-19 17:15:58 | DEBUG    | Traceback (most recent call last):
+  File "d:\porfolio\Product Growth Analytics\src\run_pipeline.py", line 553, in run_pipeline
+    execute_sql_pipeline(con, logger)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "d:\porfolio\Product Growth Analytics\src\run_pipeline.py", line 226, in execute_sql_pipeline
+    con.execute(sql_text)
+    ~~~~~~~~~~~^^^^^^^^^^
+_duckdb.InternalException: INTERNAL Error: Failed to bind column reference "" [25.4]: inequal types (DECIMAL(18,2) != DOUBLE)
+This error signals an assertion failure within DuckDB. This usually occurs due to unexpected conditions or errors in the program's logic.
+For more information, see https://duckdb.org/docs/stable/dev/internal_errors
+
+2026-05-19 17:15:58 | DEBUG    | DuckDB connection closed.
